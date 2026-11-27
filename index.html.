@@ -4,68 +4,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
 <title>Aekia Kylro</title>
 <style>
 :root {
-  --bg:#0c1020; --panel:#151b30; --text:#f4f5ff;
-  --muted:#929bb5; --accent:#a78bfa; --line:#29314a;
+  --bg:#0b1020; --panel:#151d30; --text:#f4f6ff;
+  --muted:#9ba8c0; --line:#29344b; --accent:#a78bfa;
+  --input:#10182a;
+}
+body.light {
+  --bg:#f3f5fb; --panel:#fff; --text:#172033;
+  --muted:#65718a; --line:#dce2ee; --accent:#7653d6;
+  --input:#f5f6fa;
 }
 * {box-sizing:border-box}
 body {
   margin:0; background:var(--bg); color:var(--text);
-  font-family:Inter,Arial,sans-serif;
+  font-family:Arial,sans-serif; transition:.2s;
 }
 header {
-  padding:22px; display:flex; justify-content:space-between;
-  align-items:center; border-bottom:1px solid var(--line);
+  padding:17px 22px; display:flex; align-items:center;
+  justify-content:space-between; border-bottom:1px solid var(--line);
+  position:sticky; top:0; background:var(--bg); z-index:5;
 }
-.brand {font-size:22px;font-weight:800;letter-spacing:1px}
+.brand {font-size:21px;font-weight:800;letter-spacing:1px}
 .brand span {color:var(--accent)}
-header small {color:var(--muted)}
-.layout {display:flex;min-height:calc(100vh - 70px)}
+header small {display:block;color:var(--muted);font-size:11px;margin-top:4px}
+button {
+  cursor:pointer; border:1px solid var(--line); border-radius:9px;
+  padding:10px 13px; background:var(--panel); color:var(--text);
+  font-size:14px;
+}
+button.primary {background:var(--accent);color:#171126;border:0;font-weight:bold}
+.layout {display:flex;min-height:calc(100vh - 65px)}
 nav {
-  width:215px;padding:22px 14px;border-right:1px solid var(--line);
+  width:205px; flex-shrink:0; padding:20px 13px;
+  border-right:1px solid var(--line);
 }
 nav button {
   display:block;width:100%;text-align:left;margin:5px 0;
-  background:transparent;color:var(--muted);border:0;
-  padding:13px;border-radius:10px;font-size:15px;cursor:pointer;
+  border:0;background:transparent;color:var(--muted);
 }
-nav button.active,nav button:hover {
-  background:#292344;color:white;
-}
-main {padding:28px;width:100%;max-width:1100px;margin:auto}
-h1 {font-size:30px;margin-bottom:8px}
+nav button.active,nav button:hover {background:var(--panel);color:var(--text)}
+main {padding:25px;width:100%;max-width:1100px;margin:auto}
+h1 {font-size:27px;margin:0 0 7px}
+h2 {font-size:19px;margin-top:0}
 .muted {color:var(--muted)}
-.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:25px 0}
+.grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;margin:22px 0;
+}
 .card,.section {
   background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;padding:20px;margin-bottom:16px;
+  border-radius:14px;padding:18px;margin-bottom:15px;
 }
-.card strong {font-size:27px;display:block;margin-top:12px}
-button.primary {
-  background:var(--accent);color:#151126;border:0;
-  border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;
-}
+.card strong {font-size:27px;display:block;margin-top:10px}
 input,textarea,select {
-  background:#0e1427;color:white;border:1px solid var(--line);
-  border-radius:9px;padding:12px;width:100%;margin:7px 0 13px;
+  display:block;width:100%;padding:12px;margin:8px 0 13px;
+  background:var(--input);color:var(--text);
+  border:1px solid var(--line);border-radius:8px;font-size:14px;
 }
-.task {
-  display:flex;align-items:center;gap:10px;
+textarea {min-height:100px;resize:vertical}
+label {font-size:13px;color:var(--muted)}
+.item {
   padding:12px 0;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
 }
-.task input {width:auto;margin:0}
-.done {text-decoration:line-through;color:var(--muted)}
-.page {display:none}
-.page.active {display:block}
-footer {color:var(--muted);text-align:center;padding:30px;font-size:12px}
+.item:last-child {border:0}
+.item small {display:block;color:var(--muted);margin-top:5px}
+.tag {font-size:11px;color:var(--accent)}
+.actions {display:flex;gap:7px;flex-wrap:wrap}
+.actions button {padding:7px 10px}
+.hidden {display:none!important}
+#mobileNav {display:none}
+footer {text-align:center;color:var(--muted);font-size:11px;padding:25px}
 @media(max-width:650px) {
- .layout {display:block}
- nav {width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
- nav button {min-width:max-content;width:auto;padding:10px}
- main {padding:18px}
- h1 {font-size:25px}
+  .layout {display:block}
+  nav {display:none}
+  main {padding:18px}
+  #mobileNav {
+    display:flex;overflow-x:auto;gap:6px;padding:9px;
+    position:sticky;top:65px;background:var(--bg);z-index:4;
+    border-bottom:1px solid var(--line)
+  }
+  #mobileNav button {white-space:nowrap;font-size:12px;padding:9px}
+  header {padding:14px}
 }
 </style>
 </head>
@@ -73,189 +96,280 @@ footer {color:var(--muted);text-align:center;padding:30px;font-size:12px}
 <header>
   <div>
     <div class="brand">AEKIA <span>KY LRO</span></div>
-    <small>Your personal intelligent ecosystem</small>
+    <small>Your personal student ecosystem</small>
   </div>
-  <div id="today" class="muted"></div>
+  <button onclick="toggleTheme()">☼ Theme</button>
 </header>
 
+<div id="mobileNav"></div>
 <div class="layout">
-<nav>
-  <button class="active" data-page="home">⌂ Dashboard</button>
-  <button data-page="planner">▦ Planner</button>
-  <button data-page="tasks">✓ Tasks</button>
-  <button data-page="tests">◇ Tests</button>
-  <button data-page="revision">↻ Revision</button>
-  <button data-page="tutor">✦ AI Tutor</button>
-</nav>
-
+<nav id="sideNav"></nav>
 <main>
-<section id="home" class="page active">
-  <h1>Welcome to Aekia.</h1>
-  <p class="muted">Your goals. Your pace. Your possibilities.</p>
-  <div class="cards">
-    <div class="card">Tasks to complete<strong id="taskCount">0</strong></div>
-    <div class="card">Tasks completed<strong id="doneCount">0</strong></div>
-    <div class="card">Upcoming tests<strong id="testCount">0</strong></div>
-  </div>
-  <div class="section">
-    <h3>Your focus starts here.</h3>
-    <p class="muted">Add your tasks, organise your day and keep moving forward.</p>
-    <button class="primary" onclick="showPage('tasks')">Add a task</button>
-  </div>
-  <div class="section">
-    <h3>Today's overview</h3>
-    <div id="homeTasks" class="muted">No tasks added yet.</div>
-  </div>
-</section>
+  <section id="dashboard" class="page">
+    <h1>Welcome to Aekia Kylro.</h1>
+    <p class="muted" id="today"></p>
+    <div class="grid">
+      <div class="card">Pending tasks<strong id="taskCount">0</strong></div>
+      <div class="card">Upcoming tests<strong id="testCount">0</strong></div>
+      <div class="card">Revision topics<strong id="revisionCount">0</strong></div>
+    </div>
+    <div class="section">
+      <h2>Today's focus</h2>
+      <p class="muted">Your academic command centre starts here.</p>
+      <div id="todayTasks"></div>
+    </div>
+    <div class="section">
+      <h2>Quick actions</h2>
+      <div class="actions">
+        <button class="primary" onclick="showPage('tasks')">+ Add task</button>
+        <button onclick="showPage('planner')">Open planner</button>
+        <button onclick="showPage('revision')">Revise a topic</button>
+      </div>
+    </div>
+  </section>
 
-<section id="tasks" class="page">
-  <h1>My Tasks</h1>
-  <p class="muted">Keep track of assignments and homework.</p>
-  <div class="section">
-    <label>Task name</label>
-    <input id="taskName" placeholder="e.g. Complete Geography notes">
-    <label>Subject</label>
-    <input id="taskSubject" placeholder="e.g. Geography">
-    <label>Due date</label>
-    <input id="taskDate" type="date">
-    <button class="primary" onclick="addTask()">Add task +</button>
-  </div>
-  <div class="section"><h3>Your task list</h3><div id="taskList"></div></div>
-</section>
+  <section id="planner" class="page hidden">
+    <h1>Study Planner</h1>
+    <p class="muted">Organise your daily activities.</p>
+    <div class="section">
+      <label>Activity</label><input id="planName" placeholder="e.g. Geography study">
+      <label>Date</label><input id="planDate" type="date">
+      <label>Start time</label><input id="planTime" type="time">
+      <label>Category</label>
+      <select id="planType">
+        <option>Self-study</option><option>School</option>
+        <option>Tuition</option><option>Personal</option><option>Hobby</option>
+      </select>
+      <button class="primary" onclick="addPlan()">Add activity</button>
+    </div>
+    <div class="section"><h2>Your activities</h2><div id="planList"></div></div>
+  </section>
 
-<section id="planner" class="page">
-  <h1>Planner</h1>
-  <p class="muted">Plan your day and keep your schedule in one place.</p>
-  <div class="section">
-    <label>Activity</label>
-    <input id="activity" placeholder="e.g. School / Self-study">
-    <label>Date</label>
-    <input id="activityDate" type="date">
-    <label>Start time</label>
-    <input id="activityTime" type="time">
-    <button class="primary" onclick="addActivity()">Add to planner +</button>
-  </div>
-  <div class="section"><h3>My schedule</h3><div id="activityList"></div></div>
-</section>
+  <section id="tasks" class="page hidden">
+    <h1>Tasks & Homework</h1>
+    <p class="muted">Keep track of assignments and deadlines.</p>
+    <div class="section">
+      <label>Task</label><input id="taskName" placeholder="What do you need to do?">
+      <label>Subject</label><input id="taskSubject" placeholder="e.g. Physics">
+      <label>Due date</label><input id="taskDue" type="date">
+      <label>Priority</label>
+      <select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select>
+      <button class="primary" onclick="addTask()">Add task</button>
+    </div>
+    <div class="section"><h2>Your tasks</h2><div id="taskList"></div></div>
+  </section>
 
-<section id="tests" class="page">
-  <h1>Test Tracker</h1>
-  <p class="muted">Keep upcoming tests and results organised.</p>
-  <div class="section">
-    <label>Test / Subject</label>
-    <input id="testName" placeholder="e.g. Physics">
-    <label>Test date</label>
-    <input id="testDate" type="date">
-    <button class="primary" onclick="addTest()">Add test +</button>
-  </div>
-  <div class="section"><h3>Upcoming tests</h3><div id="testList"></div></div>
-</section>
+  <section id="tests" class="page hidden">
+    <h1>Test Tracker</h1>
+    <p class="muted">Record upcoming tests and your results.</p>
+    <div class="section">
+      <label>Subject</label><input id="testSubject" placeholder="Subject">
+      <label>Chapters / portions</label><input id="testPortion" placeholder="Test portions">
+      <label>Test date</label><input id="testDate" type="date">
+      <button class="primary" onclick="addTest()">Add test</button>
+    </div>
+    <div class="section"><h2>Upcoming tests</h2><div id="testList"></div></div>
+  </section>
 
-<section id="revision" class="page">
-  <h1>Revision Hub</h1>
-  <p class="muted">Keep track of the chapters you need to revise.</p>
-  <div class="section">
-    <label>Subject and chapter</label>
-    <input id="revisionName" placeholder="e.g. Geography – Atmosphere">
-    <label>Revision date</label>
-    <input id="revisionDate" type="date">
-    <button class="primary" onclick="addRevision()">Schedule revision +</button>
-  </div>
-  <div class="section"><h3>Revision schedule</h3><div id="revisionList"></div></div>
-</section>
+  <section id="revision" class="page hidden">
+    <h1>Revision Centre</h1>
+    <p class="muted">Keep completed topics ready for revision.</p>
+    <div class="section">
+      <label>Subject</label><input id="revSubject" placeholder="Subject">
+      <label>Chapter / topic</label><input id="revTopic" placeholder="Topic name">
+      <label>Completion date</label><input id="revDate" type="date">
+      <button class="primary" onclick="addRevision()">Add revision topic</button>
+    </div>
+    <div class="section"><h2>Your revision list</h2><div id="revisionList"></div></div>
+  </section>
 
-<section id="tutor" class="page">
-  <h1>AI Tutor</h1>
-  <p class="muted">Your learning space, built for curiosity.</p>
-  <div class="section">
-    <h3>Meet your AI learning companion.</h3>
-    <p>Ask questions, explore concepts and prepare for your studies.</p>
-    <textarea id="question" rows="4" placeholder="What would you like to learn today?"></textarea>
-    <button class="primary" onclick="askTutor()">Send question →</button>
-    <p id="tutorReply" class="muted"></p>
-  </div>
-  <p class="muted">AI connection will be added in a later setup step.</p>
-</section>
+  <section id="tutor" class="page hidden">
+    <h1>Study Help</h1>
+    <p class="muted">A place to organise your questions and study doubts.</p>
+    <div class="section">
+      <h2>Ask a study question</h2>
+      <textarea id="studyQuestion" placeholder="Type your question here..."></textarea>
+      <button class="primary" onclick="studyHelp()">Submit question</button>
+      <div id="studyAnswer" class="muted" style="margin-top:15px"></div>
+    </div>
+    <div class="section">
+      <h2>AI Tutor connection</h2>
+      <p class="muted">A real AI tutor has not been connected yet. This requires a secure server-side API connection. Never paste an API key into this page.</p>
+    </div>
+  </section>
 
-<footer>AEKIA KYLRO · Think beyond the ordinary.</footer>
+  <section id="settings" class="page hidden">
+    <h1>Settings</h1>
+    <div class="section">
+      <h2>Your workspace</h2>
+      <label>Your display name</label>
+      <input id="userName" placeholder="Student">
+      <button class="primary" onclick="saveName()">Save name</button>
+    </div>
+    <div class="section">
+      <h2>Your data</h2>
+      <p class="muted">Download a backup of your tasks, tests and planner.</p>
+      <button onclick="exportData()">Export backup</button>
+      <button onclick="document.getElementById('importFile').click()">Import backup</button>
+      <input id="importFile" type="file" accept=".json" class="hidden" onchange="importData(event)">
+    </div>
+    <div class="section">
+      <h2>Notifications</h2>
+      <p class="muted">You can test whether this browser supports notifications.</p>
+      <button onclick="enableNotifications()">Enable notifications</button>
+    </div>
+  </section>
 </main>
 </div>
+<footer>Aekia Kylro · Learn. Plan. Progress.</footer>
 
 <script>
-const get = key => JSON.parse(localStorage.getItem(key) || "[]");
-const save = (key,data) => localStorage.setItem(key,JSON.stringify(data));
+const pages = [
+  ["dashboard","⌂ Dashboard"],["planner","▦ Planner"],
+  ["tasks","✓ Tasks"],["tests","◎ Tests"],
+  ["revision","↻ Revision"],["tutor","✦ Study Help"],
+  ["settings","⚙ Settings"]
+];
 
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+let data = JSON.parse(localStorage.getItem("aekiaData") || "{}");
+data.tasks ||= [];
+data.plans ||= [];
+data.tests ||= [];
+data.revisions ||= [];
 
-function showPage(id) {
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelector(`[data-page="${id}"]`).classList.add("active");
-}
-document.querySelectorAll("nav button").forEach(b=>
-  b.addEventListener("click",()=>showPage(b.dataset.page))
-);
-
-function addTask() {
-  const name=document.getElementById("taskName").value.trim();
-  if(!name)return alert("Enter a task name.");
-  const tasks=get("ak_tasks");
-  tasks.push({name,subject:document.getElementById("taskSubject").value,
-    date:document.getElementById("taskDate").value,done:false});
-  save("ak_tasks",tasks);
-  document.getElementById("taskName").value="";
+function save() {
+  localStorage.setItem("aekiaData",JSON.stringify(data));
   render();
 }
-function toggleTask(i) {
-  const tasks=get("ak_tasks");tasks[i].done=!tasks[i].done;
-  save("ak_tasks",tasks);render();
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll("nav button,#mobileNav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+  window.scrollTo(0,0);
 }
-function addItem(key,nameId,dateId,extraId) {
-  const name=document.getElementById(nameId).value.trim();
-  if(!name)return alert("Please enter a name.");
-  const items=get(key);
-  const item={name,date:document.getElementById(dateId).value};
-  if(extraId)item.extra=document.getElementById(extraId).value;
-  items.push(item);save(key,items);render();
-  document.getElementById(nameId).value="";
+function buildNav() {
+  ["sideNav","mobileNav"].forEach(target=>{
+    const nav=document.getElementById(target);
+    pages.forEach(([id,name])=>{
+      const b=document.createElement("button");
+      b.textContent=name;b.dataset.page=id;
+      b.onclick=()=>showPage(id);
+      nav.appendChild(b);
+    });
+  });
 }
-function addActivity(){addItem("ak_activities","activity","activityDate","activityTime")}
-function addTest(){addItem("ak_tests","testName","testDate")}
-function addRevision(){addItem("ak_revision","revisionName","revisionDate")}
-
-function showItems(key,id) {
-  const items=get(key);
+function addTask() {
+  const name=taskName.value.trim();
+  if(!name)return alert("Enter a task first.");
+  data.tasks.push({id:Date.now(),name,subject:taskSubject.value,
+    due:taskDue.value,priority:taskPriority.value,done:false});
+  taskName.value="";taskSubject.value="";save();
+}
+function addPlan() {
+  const name=planName.value.trim();
+  if(!name)return alert("Enter an activity first.");
+  data.plans.push({id:Date.now(),name,date:planDate.value,
+    time:planTime.value,type:planType.value});
+  planName.value="";save();
+}
+function addTest() {
+  if(!testSubject.value.trim())return alert("Enter a subject.");
+  data.tests.push({id:Date.now(),subject:testSubject.value,
+    portion:testPortion.value,date:testDate.value});
+  testSubject.value="";testPortion.value="";save();
+}
+function addRevision() {
+  if(!revTopic.value.trim())return alert("Enter a topic.");
+  data.revisions.push({id:Date.now(),subject:revSubject.value,
+    topic:revTopic.value,date:revDate.value});
+  revTopic.value="";save();
+}
+function removeItem(type,id) {
+  data[type]=data[type].filter(x=>x.id!==id);save();
+}
+function completeTask(id) {
+  const t=data.tasks.find(x=>x.id===id);
+  if(t)t.done=!t.done;save();
+}
+function safe(text) {
+  return String(text||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function renderList(id,items,type,makeHtml) {
   document.getElementById(id).innerHTML=items.length
-    ?items.map(x=>`<div class="task">${safe(x.name)} · ${safe(x.date||"No date")} ${x.extra?"· "+safe(x.extra):""}</div>`).join("")
-    :"Nothing added yet.";
-}
-function safe(s) {
-  return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    ?items.map(x=>makeHtml(x)).join("")
+    :'<p class="muted">Nothing here yet.</p>';
 }
 function render() {
-  const tasks=get("ak_tasks");
-  document.getElementById("taskList").innerHTML=tasks.length?
-    tasks.map((t,i)=>`<div class="task">
-    <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})">
-    <span class="${t.done?"done":""}">${safe(t.name)} <small class="muted">${safe(t.subject)} · ${safe(t.date)}</small></span>
-    </div>`).join(""):"No tasks yet.";
-  document.getElementById("taskCount").textContent=tasks.filter(t=>!t.done).length;
-  document.getElementById("doneCount").textContent=tasks.filter(t=>t.done).length;
-  document.getElementById("homeTasks").textContent=tasks.length?tasks.filter(t=>!t.done).map(t=>t.name).join(" · "):"No tasks added yet.";
-  document.getElementById("testCount").textContent=get("ak_tests").length;
-  showItems("ak_activities","activityList");
-  showItems("ak_tests","testList");
-  showItems("ak_revision","revisionList");
+  taskCount.textContent=data.tasks.filter(x=>!x.done).length;
+  testCount.textContent=data.tests.length;
+  revisionCount.textContent=data.revisions.length;
+  renderList("taskList",data.tasks,"tasks",x=>`
+    <div class="item">
+      <div><b>${safe(x.name)}</b><small>${safe(x.subject)} · Due: ${safe(x.due||"Not set")} · ${safe(x.priority)}</small></div>
+      <div class="actions">
+        <button onclick="completeTask(${x.id})">${x.done?"Undo":"Done"}</button>
+        <button onclick="removeItem('tasks',${x.id})">Delete</button>
+      </div>
+    </div>`);
+  renderList("todayTasks",data.tasks.filter(x=>!x.done).slice(0,5),"tasks",x=>
+    `<div class="item"><div>${safe(x.name)}<small>${safe(x.subject)}</small></div><span class="tag">${safe(x.priority)}</span></div>`);
+  renderList("planList",data.plans,"plans",x=>`
+    <div class="item"><div><b>${safe(x.name)}</b><small>${safe(x.date)} · ${safe(x.time)} · ${safe(x.type)}</small></div>
+    <button onclick="removeItem('plans',${x.id})">Delete</button></div>`);
+  renderList("testList",data.tests,"tests",x=>`
+    <div class="item"><div><b>${safe(x.subject)}</b><small>${safe(x.portion)} · ${safe(x.date||"Date not set")}</small></div>
+    <button onclick="removeItem('tests',${x.id})">Delete</button></div>`);
+  renderList("revisionList",data.revisions,"revisions",x=>`
+    <div class="item"><div><b>${safe(x.topic)}</b><small>${safe(x.subject)} · Completed: ${safe(x.date||"Not set")}</small></div>
+    <button onclick="removeItem('revisions',${x.id})">Delete</button></div>`);
 }
-function askTutor() {
-  const q=document.getElementById("question").value.trim();
-  if(!q)return;
-  document.getElementById("tutorReply").textContent=
-    "Your question is ready. The AI service has not been connected yet.";
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem("aekiaTheme",document.body.classList.contains("light")?"light":"dark");
 }
-render();
+function saveName() {
+  localStorage.setItem("aekiaName",userName.value);
+  alert("Name saved.");
+}
+function exportData() {
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="aekia-backup.json";a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importData(event) {
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try {
+      const incoming=JSON.parse(reader.result);
+      if(!incoming || typeof incoming!=="object")throw Error();
+      data={tasks:incoming.tasks||[],plans:incoming.plans||[],
+        tests:incoming.tests||[],revisions:incoming.revisions||[]};
+      save();alert("Backup imported.");
+    } catch {alert("That backup file could not be read.");}
+  };
+  reader.readAsText(file);
+}
+async function enableNotifications() {
+  if(!("Notification" in window))return alert("Notifications are not supported here.");
+  const permission=await Notification.requestPermission();
+  if(permission==="granted")new Notification("Aekia Kylro",{body:"Notifications are enabled."});
+  else alert("Notification permission was not granted.");
+}
+function studyHelp() {
+  const q=studyQuestion.value.trim();
+  if(!q)return alert("Type a question first.");
+  studyAnswer.textContent="Your question has been saved for this study session. The real AI tutor connection is the next development step.";
+}
+document.getElementById("today").textContent=
+  new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+if(localStorage.getItem("aekiaTheme")==="light")document.body.classList.add("light");
+buildNav();render();showPage("dashboard");
 </script>
 </body>
 </html>
